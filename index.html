@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="realistic">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRONOSPHERE — An Atlas of Time</title>
+  <link rel="preconnect" href="https://esm.sh" />
+  <link rel="stylesheet" href="src/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "globe.gl": "https://cdn.jsdelivr.net/npm/globe.gl/+esm"
+    }
+  }
+  </script>
+</head>
+<body data-theme="realistic">
+  <!-- Globe canvas -->
+  <div id="globe"></div>
+
+  <!-- Vignette / scanline overlay -->
+  <div id="vignette"></div>
+
+  <!-- Loading screen -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-title">CHRONOSPHERE</div>
+      <div class="loader-sub">An Atlas of Time · 3000 BCE → Today</div>
+      <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
+      <div class="loader-status" id="loaderStatus">Summoning the ancient world…</div>
+    </div>
+  </div>
+
+  <!-- Top bar -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark">◷</span>
+      <span class="brand-name">CHRONOSPHERE</span>
+    </div>
+    <div class="top-controls">
+      <div class="seg" id="modeSeg">
+        <button class="seg-btn active" data-mode="empires" title="Color by ruling power">Empires</button>
+        <button class="seg-btn" data-mode="oldest" title="Highlight the oldest surviving nations">Oldest Nations</button>
+      </div>
+      <div class="seg" id="themeSeg">
+        <button class="seg-btn" data-theme="neon">Neon</button>
+        <button class="seg-btn active" data-theme="realistic">Earth</button>
+        <button class="seg-btn" data-theme="parchment">Parchment</button>
+      </div>
+      <div class="opacity-ctl" title="Fill opacity — reveal the Earth beneath">
+        <span class="op-icon">◐</span>
+        <input type="range" id="opacity" min="0.12" max="1" step="0.01" value="0.6" />
+      </div>
+      <button class="icon-btn" id="rotateBtn" title="Toggle auto-rotate">⟳</button>
+    </div>
+  </header>
+
+  <!-- Left: era panel -->
+  <aside id="eraPanel" class="panel">
+    <button class="panel-collapse" id="eraCollapse" title="Collapse / expand">▾</button>
+    <div class="era-kicker" id="eraKicker">THE ERA</div>
+    <h1 class="era-title" id="eraTitle">—</h1>
+    <p class="era-summary" id="eraSummary"></p>
+    <div class="era-section">
+      <div class="era-label">Dominant Powers</div>
+      <div class="chips" id="eraPowers"></div>
+    </div>
+    <div class="era-section">
+      <div class="era-label">Wars &amp; Turning Points <span id="eventCount" class="muted"></span></div>
+      <div class="events" id="eraEvents"></div>
+    </div>
+  </aside>
+
+  <!-- Right: selection / detail panel -->
+  <aside id="detailPanel" class="panel hidden">
+    <button class="panel-close" id="detailClose">✕</button>
+    <div id="detailBody"></div>
+  </aside>
+
+  <!-- Bottom: timeline -->
+  <footer id="timeline">
+    <button class="play-btn" id="playBtn" title="Play / pause">▶</button>
+    <div class="timeline-main">
+      <div class="timeline-readout">
+        <span class="year-big" id="yearBig">3000 BCE</span>
+        <span class="year-era" id="yearEra"></span>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" id="slider" min="0" max="19" step="0.0001" value="0" />
+        <div class="ticks" id="ticks"></div>
+      </div>
+    </div>
+    <div class="speed">
+      <label for="speed">Speed</label>
+      <input type="range" id="speed" min="0.25" max="3" step="0.25" value="1" />
+    </div>
+  </footer>
+
+  <div id="hint">Drag to spin · scroll to zoom · click a territory · scrub the timeline</div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

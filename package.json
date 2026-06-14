@@ -1,0 +1,18 @@
+{
+  "name": "chronosphere",
+  "version": "1.0.0",
+  "description": "Interactive 3D historical atlas — scrub 3000 BCE to today through borders, empires, wars, and peoples on a Three.js globe.",
+  "scripts": {
+    "start": "node server.js",
+    "build-data": "bash scripts/build-data.sh"
+  },
+  "keywords": ["threejs", "globe", "history", "data-visualization", "webgl", "interactive-map"],
+  "author": "VoxelDesignedIt",
+  "license": "SEE LICENSE IN README.md",
+  "type": "commonjs",
+  "homepage": "https://github.com/VoxelDesignedIt/chronosphere",
+  "repository": { "type": "git", "url": "https://github.com/VoxelDesignedIt/chronosphere.git" },
+  "devDependencies": {
+    "mapshaper": "^0.7.23"
+  }
+}
